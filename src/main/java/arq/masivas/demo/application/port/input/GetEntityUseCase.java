@@ -5,7 +5,7 @@ import reactor.core.publisher.Mono;
 
 public interface GetEntityUseCase {
 
-        Mono<QueueSpot> obtenerEntidad();
+        Mono<QueueSpot> obtenerEntidad(int id);
     
 }
 

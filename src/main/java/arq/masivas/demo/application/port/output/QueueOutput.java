@@ -8,7 +8,7 @@ public interface QueueOutput {
 
     Mono<QueueSpot> save(QueueSpot spot);
 
-    Mono<QueueSpot> get();
+    Mono<QueueSpot> get(int id);
     
 }
 

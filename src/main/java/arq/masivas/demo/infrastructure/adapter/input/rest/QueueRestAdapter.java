@@ -8,7 +8,7 @@ import arq.masivas.demo.infrastructure.adapter.output.persistence.mapper.QueueMa
 import arq.masivas.demo.infrastructure.adapter.output.persistence.repository.QueueRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
-import reactor.core.scheduler.Schedulers;
+import reactor.core.scheduler.Scheduler;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -20,21 +20,21 @@ public class QueueRestAdapter implements QueueOutput {
 
     private final QueueRepository queueRepository;
     private final QueueMapper queueMapper;
+    private final Scheduler virtualThreadScheduler;
 
     @Override
     public Mono<QueueSpot> save(QueueSpot spot) {
         return Mono.fromCallable(() -> queueRepository.save(queueMapper.toQueueSpotEntity(spot)))
-            .subscribeOn(Schedulers.boundedElastic())
+            .subscribeOn(virtualThreadScheduler)
             .map(queueMapper::toQueueSpotDomain);
     }
 
     @Override
-    public Mono<QueueSpot> get() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get'");
+    public Mono<QueueSpot> get(int id) {
+        return Mono.fromCallable(() -> queueRepository.findById(String.valueOf(id)).orElse(null))
+            .subscribeOn(virtualThreadScheduler)
+            .map(queueMapper::toQueueSpotDomain);
     }
-
-     
     
 }
 

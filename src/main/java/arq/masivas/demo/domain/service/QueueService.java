@@ -24,8 +24,8 @@ public class QueueService implements CreateEntityUseCase, GetEntityUseCase {
     }
 
     @Override
-    public Mono<QueueSpot> obtenerEntidad() {
-        return demoOutput.get();
+    public Mono<QueueSpot> obtenerEntidad(int id) {
+        return demoOutput.get(id);
     }
 	
 }
