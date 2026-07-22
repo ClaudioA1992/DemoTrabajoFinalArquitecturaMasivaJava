@@ -8,7 +8,6 @@ import arq.masivas.demo.infrastructure.adapter.output.persistence.mapper.QueueMa
 import arq.masivas.demo.infrastructure.adapter.output.persistence.repository.QueueRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
-import reactor.core.scheduler.Schedulers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -23,8 +22,7 @@ public class QueueRestAdapter implements QueueOutput {
 
     @Override
     public Mono<QueueSpot> save(QueueSpot spot) {
-        return Mono.fromCallable(() -> queueRepository.save(queueMapper.toQueueSpotEntity(spot)))
-            .subscribeOn(Schedulers.boundedElastic())
+        return queueRepository.save(queueMapper.toQueueSpotEntity(spot))
             .map(queueMapper::toQueueSpotDomain);
     }
 
